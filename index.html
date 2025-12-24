@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Christmas Wish for You</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Full Screen Overlay for "Autoplay" fix */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a4a1e, #000);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.8s;
+        }
+
+        #overlay h2 { font-family: 'Mountains of Christmas'; font-size: 2.5rem; color: #d4af37; }
+
+        .start-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #d42426;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 36, 38, 0.6);
+        }
+
+        /* Background & Snow */
+        .snow-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Mountains of Christmas';
+            font-size: 3rem;
+            color: #d42426;
+            margin: 10px 0;
+        }
+
+        /* Countdown Style */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .time-box {
+            background: rgba(22, 91, 51, 0.7);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+        }
+
+        .time-box span { display: block; font-size: 1.5rem; font-weight: bold; color: #ffd700; }
+
+        /* Your Custom Paragraph Box */
+        .my-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #efefef;
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-top: 3px solid #d4af37;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            animation: fall linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="overlay">
+    <h2>A Special Delivery...</h2>
+    <button class="start-btn" onclick="startExperience()">Open Your Message 🎁</button>
+</div>
+
+<div class="snow-container"></div>
+
+<div class="main-content">
+    <div class="card">
+        <h1 id="friend-title">Merry Christmas!</h1>
+        
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span>d</div>
+            <div class="time-box"><span id="hours">00</span>h</div>
+            <div class="time-box"><span id="mins">00</span>m</div>
+            <div class="time-box"><span id="secs">00</span>s</div>
+        </div>
+
+        <div class="my-message">
+            HEEEEELLOOOOEWEEWWWWW NOMAAAAMMMMMIIIIIIIIIIIIIIIIIIIIIII.. HAAAAAAAAAAAAPPPPPPPPPPPIIIIIIIEEESSSSSTTTTTTTTTTTTTTT MEEEEEERRYYYYY CHRRRIIISTMASSSSS IN ADDDDDDDDDDDDDDDDDDVAAAAAAAAAAANCCCEEEEEEEEEEEEEEEEEE NOMAAAAMMMMMIIIIIIIIIIIIIIIIIIIIIII 🫶🏻🎀🧿..BAHUTT PSND H NAA CHRISTMAS?? TOHH SOCHE CHOTA S GIFT DEDE 👉🏻👈🏻..PLS COPORATE UTNA AACHA NHHI BANAA HAIII..So abhi tym h Christmas aane m.. approx 2 Ghnta ig..kya gift chaiye bolooo..KCH NHI BOLI TOH MAINE SAR PHOR DENA H TERAA..plss lelo kchh hm kbse dena chahte h schiiii...chl chl hogyy jyada nh likhege utna tem nhh h teres baat bhi krnaa h 🤪... BBBBBBBBBBBBBYYYYYEEEEEWWWWEEEE 🫶🏻..Jldii khtm krlena party?🥺👉🏻👈🏻 Baat krege phir dher saraa.. Nhi tm soyegi thak jaogii..jldii s khtm krke party ajana phir so janaa.. Oky?again HAAAAAAAAAAAAPPPPPPPPPPPIIIIIIIEEESSSSSTTTTTTTTTTTTTTT MEEEEEERRYYYYY CHRRRIIISTMASSSSS INN ADDDDDDDDDDDDDDDDDDVAAAAAAAAAAANCCCEEEEEEEEEEEEEEEEEE NOMAAAAMMMMMIIIIIIIIIIIIIIIIIIIIIII🫶🏻🎀🧿😍🥰</div>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.chosic.com/wp-content/uploads/2021/11/Jingle-Bells-Country.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // 1. Personalized Name
+    const friend = prompt("What is your friend's name?") || "My Friend";
+    document.getElementById('friend-title').innerText = "Merry Christmas, " + friend + "!";
+
+    // 2. Start Function (Music + Hide Overlay)
+    function startExperience() {
+        document.getElementById('bgMusic').play();
+        document.getElementById('overlay').style.opacity = '0';
+        setTimeout(() => {
+            document.getElementById('overlay').style.display = 'none';
+        }, 800);
+    }
+
+    // 3. Countdown Timer
+    function updateTimer() {
+        const now = new Date();
+        const year = now.getFullYear();
+        let xmas = new Date(`December 25, ${year} 00:00:00`);
+        
+        // If Christmas passed this year, show next year
+        if (now > xmas) { xmas = new Date(`December 25, ${year + 1} 00:00:00`); }
+
+        const diff = xmas - now;
+        
+        document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        document.getElementById('mins').innerText = Math.floor((diff / 1000 / 60) % 60);
+        document.getElementById('secs').innerText = Math.floor((diff / 1000) % 60);
+    }
+    setInterval(updateTimer, 1000);
+
+    // 4. Snow Generator
+    function createSnowflake() {
+        const snow = document.createElement('div');
+        snow.innerHTML = '❄';
+        snow.className = 'snowflake';
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.opacity = Math.random();
+        snow.style.fontSize = Math.random() * 15 + 10 + 'px';
+        snow.style.animationDuration = Math.random() * 3 + 3 + 's';
+        document.body.appendChild(snow);
+        setTimeout(() => snow.remove(), 6000);
+    }
+    setInterval(createSnowflake, 150);
+</script>
+
+</body>
+</html> 
